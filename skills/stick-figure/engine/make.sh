@@ -18,6 +18,9 @@ PY="$KIT/.venv/bin/python"
 export NODE_PATH="$KIT/node_modules"
 NAME="$(basename "$DIR")"
 cd "$DIR"; mkdir -p audio
+# 3D reels (made from template3d, they have web/core3d.js) render with WebGL and need three.js next to the page
+RENDER="$ENGINE/tools/render.js"
+if [ -f web/core3d.js ]; then RENDER="$ENGINE/tools/render3d.js"; ln -sfn "$KIT/node_modules/three/build" web/three; fi
 
 echo "== voice: $VOICE"
 case "$VOICE" in
@@ -43,7 +46,7 @@ if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
   pids=()
   for ((w = 0; w < WORKERS; w++)); do
     ids=""; for ((i = w; i < N; i += WORKERS)); do ids="${ids:+$ids,}$i"; done
-    [ -n "$ids" ] && { node "$ENGINE/tools/render.js" segments "$ids" > "seg/log$w.txt" 2>&1 & pids+=($!); }
+    [ -n "$ids" ] && { node "$RENDER" segments "$ids" > "seg/log$w.txt" 2>&1 & pids+=($!); }
   done
   for p in "${pids[@]}"; do wait "$p"; done
   [ "$(ls seg/shot_??.mp4 | wc -l)" -eq "$N" ] || { echo "a shot failed to render, see $DIR/seg/log*.txt"; exit 1; }

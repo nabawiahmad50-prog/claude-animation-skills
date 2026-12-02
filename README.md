@@ -7,7 +7,7 @@ Skills for Claude Code that make animations for reels, with no footage needed. Y
 | Skill | What it makes | Try it with |
 |---|---|---|
 | `/zach-d-films` | **A 3D cartoon "what if" explainer.** Cartoon people, props and effects built in three.js, slow-motion impacts, a red force ripple and captions timed to your voiceover. Comes with a finished 29 s example to build from. | `Could ancient armour stop an arrow?` |
-| `/stick-figure` | **A stick-figure explainer reel.** A bright cartoon world, stick people with big faces, whip transitions, 1 to 2 word captions, and music and sound effects made in code. Comes with a finished 37 s example. | `Why did pirates wear eye patches?` |
+| `/stick-figure` | **A stick-figure explainer reel.** A bright cartoon world, stick people with big faces, whip transitions, 1 to 2 word captions, and music and sound effects made in code. A 3D mode puts the same flat stick people in toon-shaded 3D places (a room, rice fields, a city, a ship) with a moving camera. Comes with a finished 37 s example of each. | `Why did pirates wear eye patches?` |
 | `/minimalistic-graphics` | **Black-and-white line art.** Hairline steps rise, one white dot hops up them and gets an orbit at the top, with one quiet line of text. | `Every step feels small until you look back` |
 | `/map-route` | **A 3D map route.** A white city, a route that draws itself while the camera follows, a pin drop, an ETA that counts down and a destination card. | `Home to the gym, 2.8 km` |
 | `/breakdown` | **A 3D exploded view.** A phone comes apart layer by layer, and every part gets a leader line and a label. | `My phone, every part labelled` |
@@ -83,7 +83,7 @@ Open Claude Code anywhere and ask:
 skills/<name>/SKILL.md          what Claude follows: steps, the spec, taste rules
 skills/<name>/build.py          spec.json -> template.html -> HyperFrames -> mp4   (all the quick skills)
 skills/<name>/template.html     the animation (GSAP, or three.js for the 3D ones)
-skills/stick-figure/engine/     canvas engine, voice + timing tools, make.sh, and the pirate reel as the template
+skills/stick-figure/engine/     canvas engine, voice + timing tools, make.sh, the pirate reel as the template, and template3d (3D-world mode, the rice reel)
 skills/zach-d-films/engine/     three.js engine (people, props, effects, renderer) and the armour short as the example
 kit/anim.py                     shared: fill a template, render, snapshots, contact sheet
 kit/words.py                    word timings for a voiceover (Parakeet, on your computer)

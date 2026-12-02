@@ -11,3 +11,9 @@ __pycache__/
 skills/stick-figure/engine/template/seg/
 skills/stick-figure/engine/template/stills/
 skills/stick-figure/engine/template/silent.mp4
+skills/stick-figure/engine/template3d/seg/
+skills/stick-figure/engine/template3d/stills/
+skills/stick-figure/engine/template3d/silent.mp4
+skills/stick-figure/engine/template3d/*.mp4
+skills/stick-figure/engine/template3d/audio/mix.wav
+skills/stick-figure/engine/template3d/web/three
